@@ -1,0 +1,24 @@
+"use strict";
+const vscode = require("vscode"), assert = require("node:assert/strict"), fs = require("node:fs"), path = require("node:path");
+exports.run = async () => {
+  const results = [], root = __dirname, ext = vscode.extensions.getExtension("phuc-apps.api-change-ledger");
+  assert(ext, "Extension registered"); await ext.activate();
+  const compared = await vscode.commands.executeCommand("apiChangeLedger.openSamplePair");
+  assert.equal(compared.mode, "Free"); assert.equal(compared.breaking, 2); assert.equal(compared.warnings, 0);
+  results.push("Native command opened bundled baseline/candidate and produced the expected free comparison");
+  const active = vscode.window.activeTextEditor; assert(active); assert.equal(active.document.languageId, "markdown");
+  const report = active.document.getText();
+  assert(report.includes("Free core analysis")); assert(report.includes("operation-removed")); assert(report.includes("parameter-required")); assert(report.includes("open source"));
+  results.push("Native Markdown report shows mode, overview counts, source links and findings");
+  const baseline = vscode.Uri.file(path.join(root, "samples", "baseline.yaml")), candidate = vscode.Uri.file(path.join(root, "samples", "candidate.yaml"));
+  const baselineDiagnostics = vscode.languages.getDiagnostics(baseline), candidateDiagnostics = vscode.languages.getDiagnostics(candidate);
+  assert(baselineDiagnostics.some(d => d.code === "operation-removed"));
+  assert(candidateDiagnostics.some(d => d.code === "parameter-required"));
+  const baselineLines = fs.readFileSync(baseline.fsPath, "utf8").split(/\r?\n/), candidateLines = fs.readFileSync(candidate.fsPath, "utf8").split(/\r?\n/);
+  assert(baselineLines[baselineDiagnostics.find(d => d.code === "operation-removed").range.start.line].trim().startsWith("post:"));
+  assert(candidateLines[candidateDiagnostics.find(d => d.code === "parameter-required").range.start.line].includes("name: include"));
+  results.push("Problems links removed operations to baseline and tightened parameters to candidate using YAML AST ranges");
+  fs.mkdirSync(path.join(root, "reports"), { recursive: true });
+  fs.writeFileSync(path.join(root, "reports", "host-tests.json"), JSON.stringify({ passed: true, results, counts: { baselineDiagnostics: baselineDiagnostics.length, candidateDiagnostics: candidateDiagnostics.length } }, null, 2));
+  console.log("API_CHANGE_LEDGER_HOST_PASS");
+};

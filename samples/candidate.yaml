@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info: { title: Ledger Demo, version: 2.0.0 }
+paths:
+  /orders/{id}:
+    get:
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: include, in: query, required: true, schema: { type: string, enum: [items] } }
+      responses:
+        '200':
+          description: Order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+  schemas:
+    Order:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [open, closed, pending] }

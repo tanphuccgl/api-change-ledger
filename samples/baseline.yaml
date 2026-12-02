@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info: { title: Ledger Demo, version: 1.0.0 }
+paths:
+  /orders/{id}:
+    get:
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+        - { name: include, in: query, required: false, schema: { type: string, enum: [items, totals] } }
+      responses:
+        '200':
+          description: Order
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+  /legacy:
+    post:
+      responses: { '204': { description: Accepted } }
+components:
+  schemas:
+    Order:
+      type: object
+      required: [id, status]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [open, closed] }
+        note: { type: string }

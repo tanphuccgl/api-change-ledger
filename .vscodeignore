@@ -1,0 +1,8 @@
+.private/**
+reports/**
+tools/**
+**/*.test.js
+test-host.js
+.git/**
+.gitignore
+package-lock.json

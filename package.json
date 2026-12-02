@@ -1,0 +1,45 @@
+{
+  "name": "api-change-ledger",
+  "displayName": "OpenAPI Breaking Changes — API Change Ledger",
+  "description": "Review two OpenAPI files locally for release-impacting changes. Optional Pro adds recursive schema analysis and exportable release reports.",
+  "version": "1.0.0",
+  "publisher": "phuc-apps",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["Linters", "Other"],
+  "keywords": ["openapi", "api", "breaking changes", "swagger", "release"],
+  "main": "./extension.js",
+  "icon": "assets/icon.png",
+  "license": "SEE LICENSE IN LICENSE",
+  "activationEvents": ["onCommand:apiChangeLedger.compareFiles", "onCommand:apiChangeLedger.openSamplePair"],
+  "contributes": {
+    "commands": [
+      { "command": "apiChangeLedger.compareFiles", "title": "API Change Ledger: Compare Two OpenAPI Files" },
+      { "command": "apiChangeLedger.openSamplePair", "title": "API Change Ledger: Open and Compare Sample Pair" },
+      { "command": "apiChangeLedger.saveComparison", "title": "API Change Ledger Pro: Save Comparison Pair" },
+      { "command": "apiChangeLedger.runSavedComparison", "title": "API Change Ledger Pro: Run Saved Comparison" },
+      { "command": "apiChangeLedger.exportMarkdown", "title": "API Change Ledger Pro: Open Markdown Release Report" },
+      { "command": "apiChangeLedger.exportJson", "title": "API Change Ledger Pro: Open JSON Release Report" },
+      { "command": "apiChangeLedger.activatePro", "title": "API Change Ledger: Activate Pro License" },
+      { "command": "apiChangeLedger.deactivatePro", "title": "API Change Ledger: Deactivate Pro License" },
+      { "command": "apiChangeLedger.plans", "title": "API Change Ledger: View Pro Plans" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "apiChangeLedger.compareFiles", "when": "resourceExtname == .json || resourceExtname == .yaml || resourceExtname == .yml", "group": "navigation@20" }
+      ]
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "test": "node --test core.test.js",
+    "package": "vsce package"
+  },
+  "dependencies": { "yaml": "2.9.1" },
+  "devDependencies": { "@vscode/vsce": "3.6.2" },
+  "repository": { "type": "git", "url": "https://github.com/tanphuccgl/api-change-ledger.git" },
+  "bugs": { "url": "https://github.com/tanphuccgl/api-change-ledger/issues" },
+  "homepage": "https://github.com/tanphuccgl/api-change-ledger#readme"
+}
